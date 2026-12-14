@@ -65,6 +65,7 @@ Verificação em bancada, antes de ligar: confirmar no esquemático se a Unit HB
 |---|---|
 | Tempo máximo de rotação excedido | O motor pára, estado Falha, LED de erro |
 | Os dois fins de curso ativos em simultâneo | Falha, motor inibido |
+| HBridge sem resposta no arranque | LED de erro e jogo parado, com o relé em repouso, até a HBridge responder. A ligação é repetida a cada segundo |
 | Falha a caminho dos 180° | A porta abre na mesma: o relé é ativado ao entrar em Falha |
 | Toque curto (botão do Mestre ou externo) em Falha | Volta sempre a 0°. Se o regresso também falhar, o motor pára, o erro mantém-se e um novo toque tenta outra vez |
 | 5 s depois de uma falha por tempo máximo, sem toque | Volta a 0° sozinho, uma só vez. Se o regresso também falhar, só um toque tenta outra vez. Não se aplica com os dois fins de curso ativos |

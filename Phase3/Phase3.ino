@@ -556,6 +556,7 @@ void initMotor() {
 #if DEBUG_SERIAL
     Serial.println("HBridge not found");
 #endif
+    writeLed(24, 0, 0);   // red (error) until the HBridge answers
     delay(HBRIDGE_RETRY_MS);
   }
 
