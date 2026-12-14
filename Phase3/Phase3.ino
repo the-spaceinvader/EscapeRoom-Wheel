@@ -24,8 +24,8 @@
  *              maximum rotation time fault it also returns by itself, once,
  *              5 s later. The long
  *              press (3 s) of the on-board button switches the Wi-Fi access
- *              point and the webapp on or off; on the external button it is
- *              always ignored.
+ *              point and the webapp on or off; the long press of the external
+ *              button opens the lock (relay active), with the motor idle.
  *              The motor current is NOT read (see Phase1.ino). The only motor
  *              protection is the maximum rotation time.
  *              Settings (stability time, maximum rotation time, slow approach
@@ -146,6 +146,7 @@ constexpr char AP_SSID[]     = "Wheel";
 constexpr char AP_PASSWORD[] = "mission2escape";
 
 constexpr unsigned long SNAPSHOT_PERIOD_MS = 50;
+constexpr unsigned long AP_IDLE_TIMEOUT_MS = 5UL * 60UL * 1000UL;  // AP off with no client
 
 // Access point LED pattern (same timing as EscapeRoom-HALLtoRelay, in magenta)
 constexpr unsigned long LED_CONFIRM_BLINK_MS = 100;   // long press: 3 fast blinks
@@ -814,7 +815,8 @@ void onShortPress(const char* source) {
 
 // Short press = released before BUTTON_LONG_PRESS_MS. The long press of the
 // on-board button switches the access point on or off. The long press of the
-// external button is always ignored. Each button keeps its own debounce state.
+// external button activates the relay, like the webapp command (motor idle
+// only). Each button keeps its own debounce state.
 Button onBoardButton  = {BUTTON_PIN, "on-board", false, false, 0, 0};
 Button externalButton = {EXT_BUTTON_PIN, "external", false, false, 0, 0};
 
@@ -848,9 +850,14 @@ void updateButton(Button& button) {
 #if DEBUG_SERIAL
         Serial.printf("Long press: access point %s\n", apWanted ? "ON" : "OFF");
 #endif
+      } else if (motorState == MOTOR_IDLE) {
+#if DEBUG_SERIAL
+        Serial.printf("Long press (%s): relay ON\n", button.name);
+#endif
+        applyRelayCommand(true);
       } else {
 #if DEBUG_SERIAL
-        Serial.printf("Long press ignored (%s)\n", button.name);
+        Serial.printf("Long press ignored (%s): motor running\n", button.name);
 #endif
       }
     }
@@ -1178,6 +1185,23 @@ void setup() {
   xTaskCreatePinnedToCore(serverTask, "server", 8192, nullptr, 1, nullptr, 0);
 }
 
+// Switches the access point off after AP_IDLE_TIMEOUT_MS with no client. The
+// count restarts while a client is connected.
+void updateApTimeout() {
+  static unsigned long idleStartMs = 0;
+  const unsigned long now = millis();
+  if (!apWanted || apClients > 0) {
+    idleStartMs = now;
+    return;
+  }
+  if ((now - idleStartMs) >= AP_IDLE_TIMEOUT_MS) {
+    apWanted = false;
+#if DEBUG_SERIAL
+    Serial.println("Access point OFF: no client for 5 min");
+#endif
+  }
+}
+
 void loop() {
   static unsigned long lastSnapshotMs = 0;
 
@@ -1187,6 +1211,7 @@ void loop() {
   updateButton(onBoardButton);
   updateButton(externalButton);
   applyPendingRequests();
+  updateApTimeout();
   updateLed();
 
   const unsigned long now = millis();

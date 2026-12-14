@@ -11,13 +11,13 @@ O projecto `EscapeRoom_HALL_Relay` (pasta irmã em `ClaudeProjects`) serve de re
 Diferenças a ter em conta ao reaproveitar o `Master.ino`: o projecto irmão usa 4 HALL (o quarto no Grove do AtomS3 Lite, pino 1), mas o Wheel usa 3, porque o Grove fica para a HBridge. No projecto irmão, a saída do HALL é activa a LOW e as portas A, B e C da Port ABC usam os GPIO 39, 8 e 6. Valores lidos no código do projecto irmão, a confirmar em bancada na fase 1.
 
 ## Estado do projecto
-Repositório git local, sem remoto. O firmware em uso é `Phase3/Phase3.ino` com `Phase3/WebPage.h` (jogo, relé real em G5, botão externo em G7 e webapp). A fase 5 (validação no cenário real) está concluída: 29 testes OK, registados em `Phase5/Testes.md`. Depois disso juntou-se o regresso automático a 0°, 5 s após uma falha por tempo máximo (testado pelo utilizador), e o LED de erro quando a HBridge não responde no arranque (por testar na placa). Manuais: `Manual_Instalacao.md` e `Manual_Utilizacao.md`. Os sketches anteriores e de bancada estão em `arquivo/` (`Phase3_validado` é a versão validada no cenário). Compila e carrega com `arduino-cli` (ver Toolchain); não há testes automáticos.
+Repositório git local, sem remoto. O firmware em uso é `Phase3/Phase3.ino` com `Phase3/WebPage.h` (jogo, relé real em G5, botão externo em G7 e webapp). A fase 5 (validação no cenário real) está concluída: 29 testes OK, registados em `Phase5/Testes.md`. Depois disso juntou-se o regresso automático a 0°, 5 s após uma falha por tempo máximo (testado pelo utilizador), o LED de erro quando a HBridge não responde no arranque (por testar na placa), o desligar do AP após 5 min sem telemóvel ligado e o toque longo no botão externo para abrir a fechadura (os dois últimos testados pelo utilizador). Manuais: `Manual_Instalacao.md` e `Manual_Utilizacao.md`. Os sketches anteriores e de bancada estão em `arquivo/` (`Phase3_validado` é a versão validada no cenário). Compila e carrega com `arduino-cli` (ver Toolchain); não há testes automáticos.
 
 ## Arquitectura (visão global)
 - Um só nó AtomS3 Lite (**Mestre**): 3 × HALL, Unit HBridge, Unit Relay da fechadura (G5), botão de rearme externo (G7), estado do jogo, AP e webapp. Sem Remoto nem ESP-NOW.
 - Sensor activo = íman detectado. O HALL do objecto é ignorado enquanto o cilindro roda.
 - Fluxo: Armado → objecto ausente durante o tempo de estabilidade → A rodar (0°→180°) → Aberto (só então o relé é activado) → Regresso (toque curto no botão do Mestre ou no externo) → Rearme (só a 0°, com o objecto presente durante o tempo de estabilidade). Em Falha, a porta abre na mesma.
-- O jogo continua a funcionar com o AP ligado.
+- O jogo continua a funcionar com o AP ligado, e o AP desliga-se após 5 min sem telemóvel. O toque longo no botão externo activa o relé (motor parado).
 
 ## Toolchain
 - Usa `arduino-cli`. Nunca pedir a porta série: descobre-a com `arduino-cli board list`.

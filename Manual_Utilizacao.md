@@ -19,6 +19,8 @@ Entre sessões, com o sistema ligado:
 2. Carregue no **botão** (o do AtomS3 Lite ou o externo): o cilindro volta a 0°. A fechadura continua aberta.
 3. Pouse o objecto 1 na janela. Ao fim de 3 s a fechadura fecha e o LED fica verde.
 
+**Abrir a porta à mão:** mantenha premido o botão externo durante 3 s. Com o objecto na janela, a fechadura volta a fechar ao fim de 3 s (o tempo de estabilidade). Não funciona com o motor a rodar. Em Falha, só abre a fechadura.
+
 Um objecto pousado com o cilindro a 180° é ignorado. Retirar o objecto antes dos 3 s cancela a contagem.
 
 ### Ao ligar
@@ -38,7 +40,7 @@ Um objecto pousado com o cilindro a 180° é ignorado. Retirar o objecto antes d
 | Amarelo | Cilindro a rodar |
 | Azul | Aberto, ou a aguardar rearme (fechadura aberta) |
 | Vermelho | Falha |
-| 3 piscas magenta | Toque longo reconhecido |
+| 3 piscas magenta | Toque longo reconhecido no botão do AtomS3 Lite |
 | 1 pulso magenta longo a cada 3 s | Webapp ligada, sem telemóvel |
 | 2 pulsos magenta curtos a cada 3 s | Webapp ligada, com telemóvel |
 
@@ -48,7 +50,7 @@ Um objecto pousado com o cilindro a 180° é ignorado. Retirar o objecto antes d
 2. No telemóvel, ligue à rede Wi-Fi **Wheel**, palavra-passe **mission2escape**.
 3. Abra `http://192.168.4.1` no browser.
 
-Outro toque longo desliga a webapp. Ao ligar o sistema, está sempre desligada. O jogo continua a funcionar com ela ligada.
+Outro toque longo desliga a webapp. Sem nenhum telemóvel ligado à rede durante 5 min, desliga-se sozinha. Ao ligar o sistema, está sempre desligada. O jogo continua a funcionar com ela ligada.
 
 ### 4.1 Ajustes
 
@@ -97,4 +99,4 @@ Pode carregar no botão antes dos 5 s: o cilindro volta logo. Se o regresso auto
 | Voltar a 0° (cilindro aberto ou em falha) | Toque curto num dos botões |
 | Fechar a porta | Pousar o objecto na janela e esperar 3 s |
 | Ligar ou desligar a webapp | Toque longo (3 s) no botão do AtomS3 Lite |
-| Abrir a fechadura à mão | Webapp → Debugging → Ativar relé |
+| Abrir a fechadura à mão | Toque longo (3 s) no botão externo, ou webapp → Debugging → Ativar relé |

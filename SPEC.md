@@ -89,10 +89,10 @@ Nome do dispositivo e do AP: `Wheel` (fixo). Palavra-passe do AP: `mission2escap
 
 ## Modos de operação
 - **Normal:** o AP e a webapp ficam desligados, e o jogo funciona de forma autónoma. É o modo em que arranca sempre.
-- **Configuração:** um toque longo (3 s) no botão do Mestre liga o AP, e outro toque longo desliga-o. O estado é indicado no LED.
+- **Configuração:** um toque longo (3 s) no botão do Mestre liga o AP, e outro toque longo desliga-o. O AP desliga-se sozinho ao fim de 5 min sem nenhum telemóvel ligado; a contagem recomeça quando o último se desliga. O estado é indicado no LED.
 - O jogo continua a funcionar normalmente enquanto o AP está ligado.
 - O toque curto no botão do Mestre fica reservado para o regresso a 0°.
-- O botão externo faz o mesmo que o toque curto no botão do Mestre, com o mesmo filtro de ressaltos. O toque longo no botão externo é ignorado.
+- O botão externo faz o mesmo que o toque curto no botão do Mestre, com o mesmo filtro de ressaltos. O toque longo (3 s) no botão externo abre a porta: ativa o relé, como o comando da webapp. Em Armado ou à espera do objecto passa a aguardar rearme e, com o objecto presente, o relé volta a repouso ao fim do tempo de estabilidade. É ignorado com o motor a rodar.
 
 ## Feedback visual
 - O LED do AtomS3 Lite indica o modo de operação e o erro.

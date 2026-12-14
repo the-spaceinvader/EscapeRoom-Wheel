@@ -33,7 +33,7 @@ Montagem das ligações, firmware e primeira colocação em funcionamento. O uso
 | C (azul) | HALL 180°, G6 | Unit Relay, G5 |
 
 - Nas portas B e C, o cabo em Y (ou o Unit Hub) junta as duas unidades na mesma porta.
-- **Botão externo:** um terminal no fio amarelo (G7) e o outro no GND (fio preto). Não precisa de resistência.
+- **Botão externo:** um terminal no fio amarelo (G7) e o outro no GND (fio preto). Não precisa de resistência. O toque longo neste botão **abre a fechadura**: coloque-o fora do alcance dos jogadores.
 - **Unit HBridge:** no porto Grove do próprio AtomS3 Lite.
 - Antes de ligar o relé, confirme 5 V entre o fio vermelho e o preto da porta C.
 
@@ -99,6 +99,8 @@ A atualização é sempre por USB. Os ajustes guardados mantêm-se.
 - [ ] A fechadura só abre depois de o cilindro chegar aos 180°.
 - [ ] O botão do AtomS3 Lite e o externo fazem o cilindro voltar a 0°.
 - [ ] A fechadura fecha 3 s depois de o objecto ser pousado.
+- [ ] O toque longo (3 s) no botão externo abre a fechadura.
+- [ ] A webapp desliga-se sozinha ao fim de 5 min sem telemóvel ligado.
 - [ ] Testes da [fase 5](Phase5/Testes.md) repetidos, se a montagem mudou.
 
 ## 5. Resolução de problemas
