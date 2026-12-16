@@ -13,11 +13,19 @@ Quando o jogador coloca o objecto 1 na janela, o cilindro roda 180°, mostra o o
 1. Cilindro a 0° e janela vazia (sem o objecto 1).
 2. Ligue a alimentação. LED **verde** = pronto.
 
-Entre sessões, com o sistema ligado:
+### Durante o jogo
+
+1. O jogador pousa o objecto 1 na janela.
+2. Se o objecto se mantiver 3 s, o cilindro roda 180° (LED amarelo) e mostra o objecto 2.
+3. Só quando o cilindro chega aos 180° é que a fechadura abre (LED azul). Fica aberta até ao rearme.
+
+### Entre sessões
+
+Com o sistema ligado:
 
 1. Feche a porta e volte a pôr o objecto 2 no seu compartimento.
 2. Carregue no **botão** (o do AtomS3 Lite ou o externo): o cilindro volta a 0°. A fechadura continua aberta.
-3. Retire o objecto 1 da janela. Ao fim de 3 s a fechadura fecha e o LED fica verde.
+3. Retire o objecto 1, que voltou à janela com o cilindro. Ao fim de 3 s a fechadura fecha e o LED fica verde.
 
 **Abrir a porta à mão:** mantenha premido o botão externo durante 3 s. Com a janela vazia, a fechadura volta a fechar ao fim de 3 s (o tempo de estabilidade). Não funciona com o motor a rodar. Em Falha, só abre a fechadura.
 

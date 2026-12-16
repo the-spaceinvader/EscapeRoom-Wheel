@@ -101,6 +101,7 @@ A atualização é sempre por USB. Os ajustes guardados mantêm-se.
 - [ ] A fechadura fecha 3 s depois de o objecto ser retirado.
 - [ ] O toque longo (3 s) no botão externo abre a fechadura.
 - [ ] A webapp desliga-se sozinha ao fim de 5 min sem telemóvel ligado.
+- [ ] A fechadura só abre depois de o objecto 1 ser pousado 3 s.
 - [ ] Testes da [fase 5](Phase5/Testes.md) repetidos, se a montagem mudou.
 
 ## 5. Resolução de problemas
