@@ -1,6 +1,6 @@
 # Wheel — cilindro rotativo de escape room
 
-Quando o jogador retira o objecto 1 da janela frontal, um cilindro interior roda 180°, revela o objecto 2 e, só depois, abre a fechadura da porta para a sala seguinte. Usa um AtomS3 Lite (ESP32-S3) com uma página de configuração no telemóvel.
+Quando o jogador coloca o objecto 1 na janela frontal, um cilindro interior roda 180°, revela o objecto 2 e, só depois, abre a fechadura da porta para a sala seguinte. Usa um AtomS3 Lite (ESP32-S3) com uma página de configuração no telemóvel.
 
 ## Documentação
 

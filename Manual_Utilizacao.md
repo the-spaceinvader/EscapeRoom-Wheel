@@ -4,38 +4,38 @@ Uso diário, LED, webapp e resolução de erros. A montagem e o firmware estão 
 
 ## 1. O que o sistema faz
 
-Quando o jogador retira o objecto 1 da janela, o cilindro roda 180°, mostra o objecto 2 e **só depois** abre a fechadura da sala seguinte.
+Quando o jogador coloca o objecto 1 na janela, o cilindro roda 180°, mostra o objecto 2 e **só depois** abre a fechadura da sala seguinte.
 
 > **Atenção:** o cilindro move-se sozinho (no arranque e após uma falha). Não mexa no interior com o sistema ligado.
 
 ## 2. Preparar uma sessão de jogo
 
-1. Cilindro a 0° e objecto 1 na janela.
+1. Cilindro a 0° e janela vazia (sem o objecto 1).
 2. Ligue a alimentação. LED **verde** = pronto.
 
 Entre sessões, com o sistema ligado:
 
 1. Feche a porta e volte a pôr o objecto 2 no seu compartimento.
 2. Carregue no **botão** (o do AtomS3 Lite ou o externo): o cilindro volta a 0°. A fechadura continua aberta.
-3. Pouse o objecto 1 na janela. Ao fim de 3 s a fechadura fecha e o LED fica verde.
+3. Retire o objecto 1 da janela. Ao fim de 3 s a fechadura fecha e o LED fica verde.
 
-**Abrir a porta à mão:** mantenha premido o botão externo durante 3 s. Com o objecto na janela, a fechadura volta a fechar ao fim de 3 s (o tempo de estabilidade). Não funciona com o motor a rodar. Em Falha, só abre a fechadura.
+**Abrir a porta à mão:** mantenha premido o botão externo durante 3 s. Com a janela vazia, a fechadura volta a fechar ao fim de 3 s (o tempo de estabilidade). Não funciona com o motor a rodar. Em Falha, só abre a fechadura.
 
-Um objecto pousado com o cilindro a 180° é ignorado. Retirar o objecto antes dos 3 s cancela a contagem.
+O objecto é ignorado com o cilindro a rodar, aberto ou a regressar. Retirar o objecto antes dos 3 s cancela o arranque.
 
 ### Ao ligar
 
 | Situação | O que acontece |
 |---|---|
-| 0°, objecto presente | Armado (verde) |
-| 0°, objecto ausente | Espera pelo objecto (branco) |
+| 0°, objecto ausente | Armado (verde) |
+| 0°, objecto presente | Espera que o objecto seja retirado (branco) |
 | 180° ou posição desconhecida | Volta sozinho a 0° |
 
 ## 3. O que significa o LED
 
 | Cor | Significado |
 |---|---|
-| Branco | À espera do objecto |
+| Branco | À espera de retirar o objecto |
 | Verde | Armado |
 | Amarelo | Cilindro a rodar |
 | Azul | Aberto, ou a aguardar rearme (fechadura aberta) |
@@ -73,7 +73,7 @@ Mostra os três HALL em direto: **ON** = íman detetado, **OFF** = sem íman.
 
 - **Estado:** estado do jogo, motor, relé e último erro (apaga-se ao desligar).
 - **Rodar para 0° / 180°:** comporta-se como o jogo. Chegar aos 180° **abre a fechadura**. Em Falha, só se pode rodar para 0°.
-- **Ativar relé:** abre a fechadura. A 0°, o sistema passa a aguardar rearme e, com o objecto presente, fecha ao fim do tempo de estabilidade.
+- **Ativar relé:** abre a fechadura. A 0°, o sistema passa a aguardar rearme e, com o objecto ausente, fecha ao fim do tempo de estabilidade.
 - **Repor relé:** fecha a fechadura.
 
 Com o motor a rodar, os botões são recusados.
@@ -97,6 +97,6 @@ Pode carregar no botão antes dos 5 s: o cilindro volta logo. Se o regresso auto
 | Quero | Faço |
 |---|---|
 | Voltar a 0° (cilindro aberto ou em falha) | Toque curto num dos botões |
-| Fechar a porta | Pousar o objecto na janela e esperar 3 s |
+| Fechar a porta | Retirar o objecto da janela e esperar 3 s |
 | Ligar ou desligar a webapp | Toque longo (3 s) no botão do AtomS3 Lite |
 | Abrir a fechadura à mão | Toque longo (3 s) no botão externo, ou webapp → Debugging → Ativar relé |

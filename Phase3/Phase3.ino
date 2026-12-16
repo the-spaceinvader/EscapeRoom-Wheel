@@ -14,6 +14,8 @@
  * Date:        <date>
  *
  * Description: Full game sequence of the Master, see SPEC.md:
+ *              The game starts when the object is PLACED (present for the
+ *              stability time); the rearm needs it removed for the same time.
  *              Armed -> Rotating (0 -> 180) -> Open -> Returning (180 -> 0)
  *              -> Rearm -> Armed, plus the start-up logic and the faults.
  *              A sensor is "active" when a magnet is detected (pin LOW).
@@ -30,7 +32,8 @@
  *              protection is the maximum rotation time.
  *              Settings (stability time, maximum rotation time, slow approach
  *              on/off and its start time) persist in NVS.
- *              LED states: white = start-up / waiting for the object,
+ *              LED states: white = start-up / waiting for the object to be
+ *              removed,
  *              green = armed, yellow = rotating, blue = open / rearm,
  *              red = fault. Magenta overrides the state colour: 3 fast blinks
  *              when the long press is recognised, then pulses while the AP is
@@ -161,12 +164,12 @@ constexpr uint8_t       LED_AP_LEVEL         = 24;
 // State
 // ---------------------------------------------------------------------------
 enum class GameState : uint8_t {
-  WaitingObject,   // at 0 deg, waiting for the object to arm
+  WaitingObject,   // at 0 deg, object present: waiting for it to be removed to arm
   Armed,
   Rotating,        // towards 180 deg
   Open,            // at 180 deg, relay active, waiting for the short press
   Returning,       // towards 0 deg
-  Rearm,           // at 0 deg, relay active, waiting for the object
+  Rearm,           // at 0 deg, relay active, waiting for the object to be removed
   Fault
 };
 
@@ -481,8 +484,8 @@ void onArrived(bool at180) {
   } else if (relayActive) {
     setGameState(GameState::Rearm);
   } else {
-    setGameState(readSensorActive(SENSOR_OBJECT) ? GameState::Armed
-                                                 : GameState::WaitingObject);
+    setGameState(readSensorActive(SENSOR_OBJECT) ? GameState::WaitingObject
+                                                 : GameState::Armed);
   }
 }
 
@@ -757,15 +760,15 @@ void updateGame() {
 
   switch (gameState) {
     case GameState::WaitingObject:
-      if (objectStable(true)) setGameState(GameState::Armed);
+      if (objectStable(false)) setGameState(GameState::Armed);
       break;
 
     case GameState::Armed:
-      if (objectStable(false)) startRotation(true);
+      if (objectStable(true)) startRotation(true);
       break;
 
     case GameState::Rearm:
-      if (objectStable(true)) {
+      if (objectStable(false)) {
         setRelay(false);
         setGameState(GameState::Armed);
       }

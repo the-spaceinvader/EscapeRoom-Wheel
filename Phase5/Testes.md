@@ -1,6 +1,6 @@
 # Wheel — Fase 5: validação no cenário real
 
-Lista acordada em 2026-12-14, a partir do `SPEC.md` e de `Phase3/` (`Phase3.ino` e `WebPage.h`).
+Registo da lógica **anterior** (o jogo arrancava ao retirar o objecto); a lógica invertida tem os testes da secção F no fim. Lista acordada em 2026-12-14, a partir do `SPEC.md` e de `Phase3/` (`Phase3.ino` e `WebPage.h`).
 
 Executados pelo utilizador no cenário em 2026-12-14: todos OK.
 
@@ -68,3 +68,21 @@ Resultado: **OK**, **Falhou** (descrever nas notas) ou **Não feito**. Em branco
 ## Observações
 
 - Leitura do código (não alterado): se a HBridge não responder no arranque, o LED fica branco indefinidamente, como se estivesse à espera do objecto. O SPEC não prevê esta falha.
+
+## F. Lógica invertida (o jogo arranca ao colocar o objecto)
+
+Executados pelo utilizador em 2026-12-16, só os necessários (F1, F2, F4, F8, F9, F11): todos OK. Resultado: **OK**, **Falhou** ou **Não feito**.
+
+| ID | Acção | Esperado | Resultado | Notas |
+|---|---|---|---|---|
+| F1 | Armado (verde, janela vazia), pousar o objecto | Após 3 s roda (amarelo), pára a 180°, e só depois a fechadura abre (azul) | OK |  |
+| F2 | Pousar e retirar antes dos 3 s | Não roda | OK |  |
+| F3 | Em Aberto, retirar e pousar o objecto | Ignorado, a porta continua aberta | Não feito | Código não alterado pela inversão |
+| F4 | Toque no botão do Mestre, com o objecto no compartimento | Volta a 0°; o relé fica ativo até retirar o objecto 3 s; depois fecha e fica Armado | OK |  |
+| F5 | O mesmo com o botão externo | Igual a F4 | Não feito | Código não alterado pela inversão |
+| F6 | Regresso com o objecto retirado | Fecha 3 s depois de chegar a 0°; pousá-lo antes cancela a contagem | Não feito | Coberto pelo F4 |
+| F7 | 20 ciclos seguidos | Nenhuma falha | Não feito | Código não alterado pela inversão |
+| F8 | Arranque a 0°, janela vazia | Armado (verde) | OK |  |
+| F9 | Arranque a 0°, objecto presente | LED branco, não roda nem abre; ao retirar 3 s fica Armado | OK |  |
+| F10 | Provocar a falha do motor (como o D1), pousando o objecto | Após o tempo máximo: LED vermelho e a porta abre; 5 s depois volta a 0° | Não feito | Código não alterado pela inversão |
+| F11 | Debugging: "Ativar relé" a 0° com a janela vazia | Abre e fecha sozinha ao fim de 3 s; o estado mostra "À espera de retirar o objecto" quando aplicável | OK |  |

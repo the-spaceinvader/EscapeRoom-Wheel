@@ -109,7 +109,7 @@ button.act:disabled{opacity:.4}
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const STATES = ["À espera do objecto", "Armado", "A rodar para 180°", "Aberto", "A regressar para 0°", "A aguardar rearme", "Falha"];
+const STATES = ["À espera de retirar o objecto", "Armado", "A rodar para 180°", "Aberto", "A regressar para 0°", "A aguardar rearme", "Falha"];
 const ERRORS = ["sem erro", "tempo máximo a rodar para 0°", "tempo máximo a rodar para 180°", "os dois fins de curso ativos", "STOP não confirmado pela HBridge"];
 let tab = "set", formLoaded = false, busy = false;
 

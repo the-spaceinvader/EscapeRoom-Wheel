@@ -91,14 +91,14 @@ A atualização é sempre por USB. Os ajustes guardados mantêm-se.
 2. Se o cilindro não estiver a 0°, volta lá sozinho: mantenha as mãos afastadas.
 3. Abra a webapp ([manual de utilização](Manual_Utilizacao.md), secção 4) e, em **Calibração**, confirme que os três HALL mudam entre ON e OFF.
 4. Em **Debugging**, rode para 180° e para 0°. **Rodar para 180° abre a fechadura.**
-5. Faça um ciclo completo: retirar o objecto, apanhar o objecto 2, carregar no botão e pousar o objecto 1.
+5. Faça um ciclo completo: pousar o objecto 1, apanhar o objecto 2, carregar no botão e retirar o objecto 1.
 
 ### Lista de verificação
 
-- [ ] LED verde com o cilindro a 0° e o objecto presente.
+- [ ] LED verde com o cilindro a 0° e a janela vazia.
 - [ ] A fechadura só abre depois de o cilindro chegar aos 180°.
 - [ ] O botão do AtomS3 Lite e o externo fazem o cilindro voltar a 0°.
-- [ ] A fechadura fecha 3 s depois de o objecto ser pousado.
+- [ ] A fechadura fecha 3 s depois de o objecto ser retirado.
 - [ ] O toque longo (3 s) no botão externo abre a fechadura.
 - [ ] A webapp desliga-se sozinha ao fim de 5 min sem telemóvel ligado.
 - [ ] Testes da [fase 5](Phase5/Testes.md) repetidos, se a montagem mudou.
